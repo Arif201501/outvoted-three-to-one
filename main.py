@@ -31,6 +31,10 @@ def validate(entry: str) -> None:
     )
     assert "\n" not in entry, "entry must be a single line"
     assert entry.endswith("."), "entry must end as one sentence"
+    assert entry.count(".") == 1, "entry must be a single sentence"
+    assert "!" not in entry and "?" not in entry, (
+        "entry must not hide a second sentence"
+    )
 
 
 if __name__ == "__main__":
